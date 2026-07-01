@@ -1,24 +1,79 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { navLinks } from '../data/portfolioData';
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+
+      const sections = navLinks.map((link) => link.href.replace('#', ''));
+      let current = 'home';
+
+      sections.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section) {
+          const top = section.offsetTop - 120;
+          if (window.scrollY >= top) {
+            current = id;
+          }
+        }
+      });
+
+      setActiveSection(current);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark custom-nav fixed-top">
-      <div className="container">
-        <a className="navbar-brand fw-bold" href="#home">CIDigital</a>
-        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-          <span className="navbar-toggler-icon"></span>
+    <header className={`topbar ${scrolled ? 'scrolled' : ''}`}>
+      <div className="container nav-inner">
+        <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
+          Christine<span>Duatin</span>
+        </a>
+
+        <button
+          className={`menu-toggle ${menuOpen ? 'open' : ''}`}
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-label="Toggle navigation"
+        >
+          <span />
+          <span />
+          <span />
         </button>
 
-        <div className="collapse navbar-collapse" id="navMenu">
-          <ul className="navbar-nav ms-auto">
-            <li className="nav-item"><a className="nav-link" href="#home">Home</a></li>
-            <li className="nav-item"><a className="nav-link" href="#about">About</a></li>
-            <li className="nav-item"><a className="nav-link" href="#projects">Projects</a></li>
-            <li className="nav-item"><a className="nav-link" href="#contact">Contact</a></li>
+        <nav className={`nav-panel ${menuOpen ? 'open' : ''}`} aria-label="Primary navigation">
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  className={activeSection === link.href.replace('#', '') ? 'active' : ''}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }
 

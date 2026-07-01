@@ -1,60 +1,77 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import SectionHeading from './UI/SectionHeading';
 
 function About() {
-  const [showMore, setShowMore] = useState(false);
-
   return (
-    <div className="container about-section fade-in">
-      <h3 className="section-title">About Me</h3>
-      <div className="row align-items-center">
-        <div className="col-md-4 text-center">
-          <img src="/images/prof.png" alt="Christine" className="about-img rounded" />
-        </div>
+    <section id="about" className="section">
+      <div className="container about-grid">
+        <motion.div
+          className="about-copy"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+        >
+          <SectionHeading
+            eyebrow="About"
+            title="Crafting interfaces with intention"
+            description="I’m a Frontend Developer focused on building polished, accessible, and responsive experiences that balance design quality with dependable implementation."
+            align="left"
+          />
 
-        <div className="col-md-8">
-          <div className="about-card">
-            <p>
-              I am currently pursuing a Bachelor of Science in Information
-              Technology at Central Luzon State University. I have a strong passion
-              for web development and technology. Throughout my academic journey, I
-              have gained experience building websites and web applications using
-              HTML, CSS, JavaScript, PHP, and MySQL.
-            </p>
+          <p>
+            I specialize in creating modern web applications with React and JavaScript while keeping the experience practical, maintainable, and genuinely enjoyable for users.
+          </p>
+          <p>
+            I also work comfortably with PHP, Laravel, MySQL, Python, and Java, but my strongest and most intentional focus remains frontend development, UI systems, and user-centered product design.
+          </p>
 
-            {showMore && (
-              <p>
-                Beyond academics, I consider myself a curious and creative person who
-                enjoys exploring new tools and design trends. I value continuous
-                learning and love challenging myself with projects that push my skills
-                further. I’m also collaborative, resourceful, and detail-oriented—traits
-                that help me balance both technical work and creative design. <br /><br />
-                In my free time, I like improving my skills in designing for frontend skills. 
-                My goal is to grow into a versatile IT professional
-                who can contribute to both development and design.
-              </p>
-            )}
-
-            <button
-              className="btn btn-outline-light btn-sm mt-2"
-              onClick={() => setShowMore(!showMore)}>
-              {showMore ? "Read Less" : "Read More"}
-            </button>
+          <div className="about-points">
+            <span>Frontend-first mindset</span>
+            <span>Strong UX instincts</span>
+            <span>Continuous learner</span>
           </div>
 
-          <h5 className="mt-4">Programming Languages & Design Tools</h5>
-          <div className="tools-grid">
-            <div className="tool-box"><img src="/images/html.png" alt="HTML" /><p>HTML</p></div>
-            <div className="tool-box"><img src="/images/css.png" alt="CSS" /><p>CSS</p></div>
-            <div className="tool-box"><img src="/images/js.png" alt="JavaScript" /><p>JavaScript</p></div>
-            <div className="tool-box"><img src="/images/php.png" alt="PHP" /><p>PHP</p></div>
-            <div className="tool-box"><img src="/images/laravel.png" alt="Laravel" /><p>Laravel</p></div>
-            <div className="tool-box"><img src="/images/mysql.png" alt="MySQL" /><p>MySQL</p></div>
-            <div className="tool-box"><img src="/images/figma.png" alt="Figma" /><p>Figma</p></div>
-            <div className="tool-box"><img src="/images/ps.png" alt="Photoshop" /><p>Photoshop</p></div>
+          <div className="about-panels">
+            <article className="card surface-card about-panel">
+              <h3>Education</h3>
+              <p>BS Computer Engineering · Central Luzon State University</p>
+            </article>
+            <article className="card surface-card about-panel">
+              <h3>Career objective</h3>
+              <p>Build meaningful interfaces that feel effortless for users and valuable for product teams.</p>
+            </article>
           </div>
-        </div>
+        </motion.div>
+
+        <motion.div
+          className="about-timeline"
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+        >
+          <div className="timeline-stack">
+            <article className="timeline-card card surface-card">
+              <span className="timeline-period">2021 — Present</span>
+              <h3>Computer Engineering Graduate</h3>
+              <p>Built a strong foundation in problem solving, software fundamentals, and product-minded development.</p>
+            </article>
+            <article className="timeline-card card surface-card">
+              <span className="timeline-period">2022 — Present</span>
+              <h3>Frontend Developer</h3>
+              <p>Created responsive websites and UI-focused projects with an emphasis on clarity, usability, and maintainability.</p>
+            </article>
+            <article className="timeline-card card surface-card">
+              <span className="timeline-period">Always</span>
+              <h3>Continuous growth</h3>
+              <p>Actively improving my skills in React, modern UI systems, and responsible, high-quality frontend practices.</p>
+            </article>
+          </div>
+        </motion.div>
       </div>
-    </div>
+    </section>
   );
 }
 
