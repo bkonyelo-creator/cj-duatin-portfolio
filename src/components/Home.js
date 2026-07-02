@@ -1,24 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { heroPill, highlights } from '../data/portfolioData';
+import { heroPill } from '../data/portfolioData';
 
-const editorSnippet = `export const developer = () => ({
+const editorSnippet = `export const profile = {
   name: "Christine Joy Duatin",
   role: "Frontend Developer",
-  education: "BS Information Technology",
-  location: "Philippines",
-  specializesIn: ["React", "JavaScript", "UI Systems", "Responsive Design"],
-  familiarWith: ["PHP", "Laravel", "Python", "Java", "MySQL"],
-  currentlyLearning: ["Next.js", "TypeScript"],
-  philosophy: "Build beautiful experiences before adding complexity."
-});`;
+  focus: ["React", "UI Systems", "Responsive Design"],
+  stack: ["JavaScript", "PHP", "Laravel", "MySQL"]
+};`;
 
 function tokenizeCode(text) {
   const tokens = text.split(/("[^"]*"|[A-Za-z_$][\w$]*|[{}()[\],.;:=<>+-/]+)/g).filter(Boolean);
 
   return tokens.map((token, index) => {
     const isString = /^".*"$/.test(token);
-    const isKeyword = ['export', 'const', 'developer', 'return', 'name', 'role', 'education', 'location', 'specializesIn', 'familiarWith', 'currentlyLearning', 'philosophy'].includes(token);
+    const isKeyword = ['export', 'const', 'profile', 'name', 'role', 'focus', 'stack'].includes(token);
 
     let className = 'editor-token-plain';
     if (isString) className = 'editor-token-string';
@@ -67,29 +63,23 @@ function Home() {
         >
           <p className="hero-pill">{heroPill}</p>
           <h1>
-            Hello, I’m <span>Christine Joy Duatin</span>.
+            Hello, I’m <span>Christine Joy Duatin</span>
           </h1>
           <p className="hero-intro">
-            I craft thoughtful, modern web experiences with a strong focus on React, UI clarity, and premium product feel.
+            I craft modern interfaces that feel refined, accessible, and rooted in genuine product thinking.
           </p>
           <p className="hero-description">
-            I’m a Frontend Developer and BS Information Technology graduate who turns product ideas into polished, accessible interfaces with calm confidence.
+            I’m a Frontend Developer and BS Information Technology graduate focused on polished React experiences and thoughtful UI systems.
           </p>
 
           <div className="hero-actions">
             <a className="btn btn-primary" href="#projects">
               View projects
             </a>
-            <a className="btn btn-secondary" href="/files/christine-duatin-resume.pdf" download>
-              Download resume
+            <a className="btn btn-secondary" href="/files/DuatinChristineJoy_Resume.pdf" download>
+              Download CV
             </a>
           </div>
-
-          <ul className="hero-highlights" aria-label="Key strengths">
-            {highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
 
           <div className="social-links" aria-label="Social links">
             <a href="mailto:duatinchristine5@gmail.com" aria-label="Email">
@@ -116,14 +106,6 @@ function Home() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.55, delay: 0.1 }}
         >
-          <div className="hero-profile-card">
-            <img src="/images/prof.png" alt="Christine Joy Duatin" />
-            <div className="hero-profile-copy">
-              <p className="hero-profile-label">Currently shaping</p>
-              <h3>Premium frontend experiences</h3>
-            </div>
-          </div>
-
           <div className="hero-card">
             <div className="editor-shell">
               <div className="editor-topbar">
@@ -132,11 +114,11 @@ function Home() {
                   <span />
                   <span />
                 </div>
-                <span>developer.tsx</span>
+                <span>profile.tsx</span>
               </div>
               <div className="editor-body">
                 <div className="editor-line-numbers" aria-hidden="true">
-                  {Array.from({ length: 14 }, (_, index) => (
+                  {Array.from({ length: 7 }, (_, index) => (
                     <span key={index}>{index + 1}</span>
                   ))}
                 </div>
@@ -150,10 +132,6 @@ function Home() {
                   <span className="editor-cursor" />
                 </pre>
               </div>
-            </div>
-            <div className="hero-metric">
-              <strong>4+</strong>
-              <span>frontend projects delivered</span>
             </div>
           </div>
         </motion.div>

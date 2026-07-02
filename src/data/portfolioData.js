@@ -1,70 +1,54 @@
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ];
 
-export const heroPill = 'Frontend Developer • UI-focused Web Developer';
+export const aboutContent = {
+  name: 'Christine Joy Duatin',
+  education: 'Bachelor of Science in Information Technology',
+  role: 'Frontend Developer',
+  summary:
+    'I build clean, user-friendly web pages with a focus on usability, performance, and polished design. Most of my work comes from hands-on school projects and personal websites built with React, JavaScript, PHP, and Laravel.',
+  careerObjective:
+    'I want to join a team where I can grow as a frontend developer, build useful web experiences, and help create interfaces that feel easy to use.',
+  techStack: ['HTML5', 'CSS3', 'JavaScript', 'React', 'PHP', 'Laravel', 'MySQL'],
+};
+
+export const aboutTechCards = [
+  { title: 'HTML', logo: '/images/html.png' },
+  { title: 'CSS', logo: '/images/css.png' },
+  { title: 'JavaScript', logo: '/images/js.png' },
+  { title: 'React', logo: '/images/react.svg' },
+  { title: 'PHP', logo: '/images/php.png' },
+  { title: 'Laravel', logo: '/images/laravel.png' },
+  { title: 'MySQL', logo: '/images/mysql.png' },
+  { title: 'Figma', logo: '/images/figma.png' },
+  { title: 'Photoshop', logo: '/images/ps.png' },
+];
+
+export const heroPill = 'Frontend Developer • UI-focused web builder';
 
 export const highlights = [
-  'React interfaces with strong UX focus',
-  'Accessible, responsive, polished experiences',
-  'Clean UI systems and thoughtful interactions',
+  'Responsive and user-friendly interfaces',
+  'Academic and personal projects with React and PHP',
+  'Continual learning in modern frontend technologies',
 ];
 
-export const skillGroups = [
-  {
-    title: 'Frontend',
-    items: ['React', 'JavaScript', 'HTML5', 'CSS3'],
-  },
-  {
-    title: 'Backend',
-    items: ['PHP', 'Laravel', 'REST APIs'],
-  },
-  {
-    title: 'Programming Languages',
-    items: ['JavaScript', 'PHP', 'SQL', 'Java', 'Python'],
-  },
-  {
-    title: 'Frameworks',
-    items: ['React', 'Bootstrap', 'Tailwind CSS'],
-  },
-  {
-    title: 'Database',
-    items: ['MySQL', 'Schema design', 'Data modeling'],
-  },
-  {
-    title: 'Tools',
-    items: ['Git', 'GitHub', 'VS Code', 'Figma'],
-  },
-  {
-    title: 'Design',
-    items: ['UI Systems', 'Wireframing', 'Responsive design'],
-  },
-  {
-    title: 'Soft Skills',
-    items: ['Communication', 'Problem solving', 'Collaboration'],
-  },
-];
-
-export const experienceTimeline = [
-  {
-    company: 'Central Luzon State University',
-    role: 'Information Technology Student',
-    period: '2021 — Present',
-    description:
-      'Studying application development, UI principles, and software engineering while building practical projects for academic and real-world use cases.',
-  },
-  {
-    company: 'Freelance & Academic Projects',
-    role: 'Frontend Developer',
-    period: '2022 — Present',
-    description:
-      'Delivered responsive web experiences for student systems, reservation platforms, and content-forward websites with a strong focus on usability and maintainability.',
-  },
+export const skillCards = [
+  { title: 'HTML5', logo: '/images/html.png' },
+  { title: 'CSS3', logo: '/images/css.png' },
+  { title: 'JavaScript', logo: '/images/js.png' },
+  { title: 'React', logo: '/images/react.svg' },
+  { title: 'PHP', logo: '/images/php.png' },
+  { title: 'Laravel', logo: '/images/laravel.png' },
+  { title: 'MySQL', logo: '/images/mysql.png' },
+  { title: 'Java', logo: '/images/java.svg' },
+  { title: 'Figma', logo: '/images/figma.png' },
+  { title: 'Adobe Photoshop', logo: '/images/ps.png' },
+  { title: 'GitHub', logo: '/images/github.svg' },
 ];
 
 export const projects = [
@@ -101,25 +85,45 @@ export const projects = [
 ];
 
 export const contactDetails = [
-  { label: 'Email', value: 'duatinchristine5@gmail.com', href: 'mailto:duatinchristine5@gmail.com' },
-  { label: 'Phone', value: '+63 963 045 8276', href: 'tel:+639630458276' },
-  { label: 'Location', value: 'Nueva Ecija, Philippines', href: '#' },
+  {
+    label: 'Email',
+    value: 'duatinchristine5@gmail.com',
+    href: 'mailto:duatinchristine5@gmail.com',
+    icon: '📧',
+  },
+  {
+    label: 'Phone',
+    value: '+63 963 045 8276',
+    href: 'tel:+639630458276',
+    icon: '📱',
+  },
+  {
+    label: 'Location',
+    value: 'Nueva Ecija, Philippines',
+    href: null,
+    icon: '📍',
+  },
+  {
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/christine-duatin',
+    href: 'https://www.linkedin.com/',
+    icon: '💼',
+  },
+  {
+    label: 'GitHub',
+    value: 'github.com/',
+    href: 'https://github.com/',
+    icon: '🐱',
+  },
 ];
 
 export const certifications = [
   {
-    title: 'Responsive Web Design',
-    issuer: 'freeCodeCamp',
-    detail: 'Focused on modern layout, semantics, and accessible interface patterns.',
-  },
-  {
-    title: 'Modern JavaScript Concepts',
-    issuer: 'Frontend Learning Path',
-    detail: 'Strengthened my foundations around ES6+, components, and state-driven UI.',
-  },
-  {
-    title: 'UI/UX Foundations',
-    issuer: 'Design Practice',
-    detail: 'Explored usability, information hierarchy, and polished interaction design.',
+    title: 'AWS Academy Graduate – Cloud Foundations',
+    issuer: 'AWS Academy',
+    issueDate: 'October 29, 2025',
+    courseHours: '20 Hours',
+    detail: 'Completed the cloud foundations program covering core AWS concepts and cloud best practices.',
+    link: '/files/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20251029-29-s26vvt.pdf',
   },
 ];

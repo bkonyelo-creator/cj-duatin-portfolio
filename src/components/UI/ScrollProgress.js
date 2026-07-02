@@ -24,7 +24,7 @@ function ScrollProgress() {
   return (
     <div className="scroll-progress" aria-hidden="true">
       <div className="scroll-progress__track">
-        <div className="scroll-progress__bar" style={{ height: `${progress}%` }} />
+        <div className="scroll-progress__bar" style={{ width: `${progress}%` }} />
       </div>
     </div>
   );

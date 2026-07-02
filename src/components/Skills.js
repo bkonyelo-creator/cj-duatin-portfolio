@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import SectionHeading from './UI/SectionHeading';
-import { skillGroups } from '../data/portfolioData';
+import { skillCards } from '../data/portfolioData';
 
 function Skills() {
   return (
@@ -9,26 +9,24 @@ function Skills() {
       <div className="container">
         <SectionHeading
           eyebrow="Capabilities"
-          title="Skills"
-          description="A balanced mix of frontend craft, thoughtful UI decisions, and practical engineering foundations."
+          title="Programming Languages & Design Tools"
+          description="A practical mix of languages, frameworks, and design tools I use to build responsive and modern web applications."
         />
 
         <div className="skill-grid">
-          {skillGroups.map((group, index) => (
+          {skillCards.map((card, index) => (
             <motion.article
-              key={group.title}
+              key={card.title}
               className="card surface-card skill-card"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: index * 0.05 }}
             >
-              <h3>{group.title}</h3>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <div className="skill-logo">
+                <img src={card.logo} alt={`${card.title} logo`} />
+              </div>
+              <h3>{card.title}</h3>
             </motion.article>
           ))}
         </div>

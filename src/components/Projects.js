@@ -40,7 +40,7 @@ function Projects() {
                     GitHub
                   </a>
                   <a className="project-link" href={project.demo} target="_blank" rel="noreferrer">
-                    Live demo
+                    Preview
                   </a>
                 </div>
               </div>
